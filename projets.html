@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark">
+<head>
+
+    
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P3CJ6GJHN8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-P3CJ6GJHN8');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets Data | [Ton Prénom] [Ton Nom]</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Code+Pro:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb; /* Bleu professionnel */
+            --secondary-color: #dc2626; /* Rouge énergique */
+            --accent-color: #16a34a; /* Vert sportif */
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+        }
+        
+        [data-bs-theme="dark"] {
+            --bs-body-bg: var(--dark-color);
+            --bs-body-color: var(--light-color);
+        }
+        
+        [data-bs-theme="light"] {
+            --bs-body-bg: var(--light-color);
+            --bs-body-color: var(--dark-color);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .code-font {
+            font-family: 'Source Code Pro', monospace;
+        }
+        
+        /* Header & Navigation - Même style que l'index */
+        .navbar {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.5rem 0;
+            }
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--light-color) !important;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+        }
+        
+        .navbar-brand span {
+            color: var(--primary-color);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        /* Hero Section Data - Style cohérent */
+        .data-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        @media (max-width: 768px) {
+            .data-hero {
+                min-height: 50vh;
+                padding-top: 80px;
+                background-attachment: scroll;
+            }
+        }
+        
+        .data-hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .data-hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: 1.5rem;
+            color: #cbd5e1;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            padding: 2rem 0;
+            background-color: rgba(30, 41, 59, 0.5);
+        }
+        
+        .filter-btn {
+            background-color: rgba(15, 23, 42, 0.7);
+            border: 2px solid var(--primary-color);
+            color: var(--light-color);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            margin: 0.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+                margin: 0.25rem;
+            }
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        /* Projects Grid - Même style que l'index */
+        .projects-section {
+            padding: 3rem 0;
+        }
+        
+        @media (min-width: 768px) {
+            .projects-section {
+                padding: 5rem 0;
+            }
+        }
+        
+        .data-project-card {
+            background-color: rgba(15, 23, 42, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 116, 139, 0.2);
+            height: 100%;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .data-project-card {
+                margin-bottom: 0;
+            }
+        }
+        
+        .data-project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .data-project-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .project-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .project-badge {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.75rem;
+            }
+        }
+        
+        .badge-analyst {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .badge-scientist {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .badge-engineer {
+            background-color: rgba(139, 92, 246, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .badge-mlops {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background-color: rgba(100, 116, 139, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+        
+        /* Section séparatrice */
+        .section-divider {
+            padding: 5rem 0;
+            background-color: rgba(30, 41, 59, 0.5);
+            text-align: center;
+        }
+        
+        .section-divider h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        /* Footer - Même style que l'index */
+        .footer {
+            background-color: #0a0e1a;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(100, 116, 139, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .footer {
+                padding: 2rem 0;
+            }
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(100, 116, 139, 0.2);
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            color: #cbd5e1;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .theme-toggle {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 45px;
+                height: 45px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Animations - Mêmes que l'index */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 5rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .back-to-top {
+                bottom: 4rem;
+                right: 1.5rem;
+                width: 45px;
+                height: 45px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Stats cards */
+        .stats-card {
+            background-color: rgba(15, 23, 42, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(100, 116, 139, 0.2);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Responsive adjustments */
+        .container {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        
+        @media (min-width: 576px) {
+            .container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+        
+        .row {
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+        
+        .row > [class*='col-'] {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        
+        /* Project links */
+        .project-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .project-link:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </div>
+
+   <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><span>Taboula Ange</span> | Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="projets.html">Projets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="stack.html">Compétences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="carriereSport.html">Parcours Sportif</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacts.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section Data -->
+    <section class="data-hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 fade-in-up">
+                    <h1 class="data-hero-title">Projets <span class="code-font">Data</span></h1>
+                    <h2 class="data-hero-subtitle">Data Analyst • Data Scientist • Data Engineer</h2>
+                    <p class="hero-impact">Explorez mes réalisations dans l'analyse de données, le machine learning et l'ingénierie des données.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h3 class="mb-4">Mes Statistiques Data</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stats-card fade-in-up">
+                        <div class="stats-number">5+</div>
+                        <p class="mb-0">Projets Data Complets</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stats-card fade-in-up delay-1">
+                        <div class="stats-number">1</div>
+                        <p class="mb-0">Pipelines MLOps</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stats-card fade-in-up delay-2">
+                        <div class="stats-number">10k+</div>
+                        <p class="mb-0">Lignes de Code Python</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stats-card fade-in-up delay-3">
+                        <div class="stats-number">100%</div>
+                        <p class="mb-0">Discipline</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h3 class="mb-4">Filtrer par Catégorie</h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <button class="filter-btn active" data-filter="all">Tous les projets</button>
+                    <button class="filter-btn" data-filter="analyst">Data Analyst</button>
+                    <button class="filter-btn" data-filter="scientist">Data Scientist</button>
+                    <button class="filter-btn" data-filter="engineer">Data Engineer</button>
+                    <button class="filter-btn" data-filter="mlops">MLOps</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Analyst Projects -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="display-5 fw-bold">Data Analyst</h2>
+                    <p class="lead text-muted">Analyse, visualisation et insights business</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="row g-4">
+                <!-- Projet 1 -->
+                <div class="col-lg-4 col-md-6" data-category="scientist">
+                    <div class="data-project-card fade-in-up">
+                        <div class="data-project-img" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                            <span class="project-badge badge-scientist">Data Scientist</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Prédiction de Churn</h3>
+                            <p class="text-muted mb-3">Étude des comportements d'achat pour identifier les clients risquant de quitter l'entreprise. Ce projet permet d'anticiper les départs et de mettre en place des actions ciblées pour améliorer la rétention.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Visualisation</span>
+                                <span class="tech-tag">nettoyage de données</span>
+                                <span class="tech-tag">analyse exploratoire</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="https://github.com/angeMartialTaboulaNoumo/Churn_Client" class="project-link">
+                                    Voir le projet
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Projet 2 -->
+                <div class="col-lg-4 col-md-6" data-category="analyst">
+                    <div class="data-project-card fade-in-up delay-1">
+                        <div class="data-project-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                            <span class="project-badge badge-analyst">Data Analyst</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>BI Financière</h3>
+                            <p class="text-muted mb-3">Tableau de bord financier avec KPIs pour prise de décision.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Power BI</span>
+                                <span class="tech-tag">Excel</span>
+                                <span class="tech-tag">DAX</span>
+                            </div>
+                            <div class="mt-3">
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Scientist Projects -->
+    <section class="projects-section" style="background-color: rgba(30, 41, 59, 0.3);">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="display-5 fw-bold">Data Scientist</h2>
+                    <p class="lead text-muted">Machine Learning, Deep Learning & Modèles Prédictifs</p>
+                </div>
+            </div>
+            
+                
+                <!-- Projet 2 -->
+                <div class="col-lg-4 col-md-6" data-category="scientist">
+                    <div class="data-project-card fade-in-up delay-1">
+                        <div class="data-project-img" style="background-image: url('https://images.unsplash.com/photo-1555255707-c07966088b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                            <span class="project-badge badge-scientist">Data Scientist</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Reconnaissance d'Images</h3>
+                            <p class="text-muted mb-3">CNN pour la classification d'images avec TensorFlow et transfer learning.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">TensorFlow</span>
+                                <span class="tech-tag">CNN</span>
+                                <span class="tech-tag">OpenCV</span>
+                                <span class="tech-tag">Data Augmentation</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="https://github.com/angeMartialTaboulaNoumo/Detection-Tuberculose" class="project-link">
+                                    Voir le projet
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Engineer & MLOps Projects -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="display-5 fw-bold">Data Engineering & MLOps</h2>
+                    <p class="lead text-muted">Pipelines, Infrastructure & Déploiement de Modèles</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- Projet 1 -->
+                <div class="col-lg-4 col-md-6" data-category="engineer mlops">
+                    <div class="data-project-card fade-in-up">
+                        <div class="data-project-img" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                            <span class="project-badge badge-engineer">Data Engineer</span>
+                            <span class="project-badge badge-mlops" style="right: 6rem;">MLOps</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Pipeline ETL Cloud</h3>
+                            <p class="text-muted mb-3">Pipeline complet d'ingestion, transformation et chargement de données sur google Cloud Platform.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">DVC</span>
+                                <span class="tech-tag">Google Cloud Platform</span>
+                                <span class="tech-tag">Docker</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="#" class="project-link">
+                                    Encours de développement
+                                    
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Call to Action -->
+    <section class="section-divider text-light" id="contact">
+        <div class="container">
+            <h2 class="fade-in-up">Intéressé par mes compétences Data ?</h2>
+            <p class="lead mb-4 fade-in-up delay-1">Je suis disponible pour discuter de projets, d'alternance ou de collaborations.</p>
+            <div class="fade-in-up delay-2">
+                <a href="mailto:martialtaboula@gmail.com" class="btn btn-primary-custom me-3 text-light">
+                    <i class="bi bi-envelope-fill me-2"></i>Me contacter
+                </a>
+                <a href="index.html" class="btn btn-outline-custom text-light">
+                    <i class="bi bi-house-door me-2"></i>Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Même que l'index -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h3 class="mb-3">Contactez-moi</h3>
+                    <p class="text-muted mb-0">Je suis toujours ouvert à discuter de nouveaux projets, d'opportunités d'alternance ou simplement d'échanger sur la tech et le sport.</p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <a href="https://linkedin.com" target="_blank" class="social-icon">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="social-icon">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="mailto:contact@example.com" class="social-icon">
+                        <i class="bi bi-envelope-fill"></i>
+                    </a>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-muted mb-0">© <span id="currentYear"></span> [Ton Prénom] [Ton Nom]. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted mb-0">Portfolio construit avec Bootstrap 5, HTML et JavaScript</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlElement = document.documentElement;
+        
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeIcon.className = 'bi bi-sun-fill';
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeIcon.className = 'bi bi-moon-fill';
+            }
+        });
+        
+        // Back to top functionality
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            // Navbar scroll effect
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.backgroundColor = 'rgba(15, 23, 42, 0.98)';
+                navbar.style.padding = '0.5rem 0';
+            } else {
+                navbar.style.backgroundColor = 'rgba(15, 23, 42, 0.95)';
+                navbar.style.padding = '1rem 0';
+            }
+            
+            // Back to top button visibility
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const projects = document.querySelectorAll('[data-category]');
+                
+                projects.forEach(project => {
+                    if (filter === 'all' || project.getAttribute('data-category').includes(filter)) {
+                        project.style.display = 'block';
+                        setTimeout(() => {
+                            project.style.opacity = '1';
+                            project.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        project.style.opacity = '0';
+                        project.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            project.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Close mobile menu if open
+                    const navbarCollapse = document.getElementById('navbarNav');
+                    if(navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        function checkScroll() {
+            const elements = document.querySelectorAll('.fade-in-up');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initialize elements with opacity 0 for animation
+        document.querySelectorAll('.fade-in-up').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        });
+        
+        window.addEventListener('scroll', checkScroll);
+        // Initial check
+        checkScroll();
+        
+        // Mobile optimizations
+        if ('ontouchstart' in window) {
+            // Add touch feedback for cards
+            document.querySelectorAll('.data-project-card').forEach(card => {
+                card.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98) translateY(-5px)';
+                });
+                
+                card.addEventListener('touchend', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>
